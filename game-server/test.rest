@@ -1,0 +1,7 @@
+###
+GET http://localhost:1337/hello-world?yes=no
+Content-Type: application/json
+
+{
+  "message": "hello world"
+}

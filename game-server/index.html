@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <!-- connect to sse server 3000 and just show the data -->
+  <div id="dst">
+
+  </div>
+  <script>
+    const dstDiv = document.querySelector("#dst")
+
+    // Connect to SSE server
+    const eventSource = new EventSource('http://localhost:3000/events');
+    
+    eventSource.onmessage = function(event) {
+      const data = JSON.parse(event.data);
+      const messageElement = document.createElement('div');
+      messageElement.textContent = JSON.stringify(data, null, 2);
+      messageElement.style.marginBottom = '10px';
+      messageElement.style.padding = '5px';
+      messageElement.style.border = '1px solid #ccc';
+      messageElement.style.borderRadius = '3px';
+      messageElement.style.backgroundColor = '#f9f9f9';
+      dstDiv.appendChild(messageElement);
+      
+      // Keep only the last 10 messages to prevent overflow
+      while (dstDiv.children.length > 10) {
+        dstDiv.removeChild(dstDiv.firstChild);
+      }
+    };
+    
+    eventSource.onerror = function(event) {
+      console.error('SSE connection error:', event);
+      const errorElement = document.createElement('div');
+      errorElement.textContent = 'Connection error - check if server is running';
+      errorElement.style.color = 'red';
+      errorElement.style.fontWeight = 'bold';
+      dstDiv.appendChild(errorElement);
+    };
+    
+    eventSource.onopen = function(event) {
+      console.log('SSE connection opened');
+      const connectElement = document.createElement('div');
+      connectElement.textContent = 'Connected to SSE server';
+      connectElement.style.color = 'green';
+      connectElement.style.fontWeight = 'bold';
+      dstDiv.appendChild(connectElement);
+    };
+  </script>
+</body>
+</html>

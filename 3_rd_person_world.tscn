@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://v6x5dgntia40"]
+
+[ext_resource type="Script" uid="uid://c7b14fg1rlqv2" path="res://3_rd_person_world.gd" id="1_yc51q"]
+[ext_resource type="PackedScene" uid="uid://btcm4hguk34if" path="res://walking_man_3p.tscn" id="2_2ssbv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cvg0d"]
+size = Vector2(20, 20)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3ep30"]
+data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+
+[sub_resource type="Environment" id="Environment_yc51q"]
+
+[node name="3rd_person_world" type="Node3D"]
+script = ExtResource("1_yc51q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_cvg0d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_3ep30")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_yc51q")
+
+[node name="walking_man_3p" parent="." instance=ExtResource("2_2ssbv")]

@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://24h2uuiju0iu"]
+
+[ext_resource type="PackedScene" uid="uid://bb3gk8k8xsj8c" path="res://walking_man.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://co0jwiagb6w5r" path="res://main.gd" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://dfkiiohitadnj" path="res://panel_container.gd" id="3_tlwt5"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gv5m4"]
+size = Vector2(20, 20)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_f3sb7"]
+data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+
+[sub_resource type="Environment" id="Environment_f3sb7"]
+
+[node name="world" type="Node3D"]
+script = ExtResource("1_tlwt5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_gv5m4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConcavePolygonShape3D_f3sb7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_f3sb7")
+
+[node name="walking_man" parent="." instance=ExtResource("1_f3sb7")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.650786, -0.227022, 0.724526, 0, 0.954252, 0.299004, -0.759261, -0.194588, 0.621014, 1.04927, 0.791323, 0.866487)
+current = true
+
+[node name="console" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="console"]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 300.0
+script = ExtResource("3_tlwt5")
+
+[node name="MarginContainer" type="MarginContainer" parent="console/PanelContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="console/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="world_cam" type="Camera3D" parent="."]
+transform = Transform3D(0.680092, -0.524227, 0.512505, 0, 0.699067, 0.715057, -0.733127, -0.486304, 0.475429, 1.44067, 2.04222, 1.38874)
+current = true
